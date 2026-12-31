@@ -1,0 +1,58 @@
+# Review and merge in four lanes (434-context, 06 Standards/434_Contributor_Standard.md §10).
+#
+# This file is the lane map. A path owned by @434media/founder waits for the founder's
+# approval: rule changes (lane 1), sensitive code (lane 2), and, until a review agent runs
+# here, what the public sees. Anything not matched is lane 4: it merges once the checks pass.
+# A change that touches more than one lane takes the strictest.
+#
+# The lanes check (.github/scripts/lanes.py) also reads what a change adds, so code that
+# sends, deletes for good, reads a server setting or calls an outside address waits for the
+# founder wherever it sits.
+#
+# Last matching pattern wins. CODEOWNERS has no [ ] ranges, so a Next.js segment like [id]
+# is covered by owning its folder.
+
+# ── Lane 1: rule changes ─────────────────────────────────────────────────────────────
+# With no leading slash a pattern matches at any depth.
+CLAUDE.md                     @434media/founder
+AGENTS.md                     @434media/founder
+.claude/                      @434media/founder
+.codex/                       @434media/founder
+.mcp.json                     @434media/founder
+# This map, the lanes check, its tests and every workflow.
+/.github/                     @434media/founder
+# What an install and the build run.
+/next.config.ts               @434media/founder
+/postcss.config.mjs           @434media/founder
+/tsconfig.json                @434media/founder
+/vercel.json                  @434media/founder
+/pnpm-workspace.yaml          @434media/founder
+/patches/                     @434media/founder
+.npmrc                        @434media/founder
+.pnpmfile.cjs                 @434media/founder
+
+# ── Lane 2: sensitive code ───────────────────────────────────────────────────────────
+# Permanent deletes: the [id] routes delete an intake or a project for good.
+/app/api/intakes/             @434media/founder
+/app/api/projects/            @434media/founder
+# Sends email.
+/lib/email/                   @434media/founder
+/app/api/email-pdf/           @434media/founder
+# Holds or reads a key: the database, the AI service, the log collector.
+/.env.example                 @434media/founder
+/lib/firebase/                @434media/founder
+/lib/splunk/                  @434media/founder
+/app/api/generate-deck/       @434media/founder
+/app/api/generate-image/      @434media/founder
+# Runs on every request.
+/proxy.ts                     @434media/founder
+/app/api/request-log/         @434media/founder
+
+# ── What the public sees (owned until a review agent runs here) ──────────────────────
+*.tsx                         @434media/founder
+*.css                         @434media/founder
+/components/                  @434media/founder
+/public/                      @434media/founder
+/fonts/                       @434media/founder
+/lib/deck-generator/          @434media/founder
+/lib/seo/                     @434media/founder

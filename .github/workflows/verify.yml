@@ -1,0 +1,26 @@
+# The required check `verify`: the lanes check's own tests, run against this repository's
+# lane map. It installs nothing, holds no secret and writes nothing. It is small on purpose:
+# there has to be a check for a change to merge on. Only .github is checked out, because
+# public/ holds a large video.
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Lanes tests
+        run: python3 -I .github/scripts/test_lanes.py
